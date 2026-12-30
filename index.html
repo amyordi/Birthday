@@ -85,6 +85,26 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 @media(max-height:700px){.opening .solo{--size:128px;margin-bottom:13px}.opening h1{font-size:36px}.letter{font-size:16px;padding:18px}.letter p{margin-bottom:12px}.choices .choice{min-height:96px}.play-card{padding:10px 12px 14px}.forest{gap:7px}.leaf{aspect-ratio:1.25}.play-card .game-squirrel{--size:60px;height:67px;width:60px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* The squirrel's highly professional reaction-meme department. */
+.reaction-heading{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:12px;margin:2px 0 12px}
+.reaction-heading .heading{margin:0;font-size:clamp(31px,7.8vw,42px)}
+.reaction{position:relative;display:grid;place-items:center;isolation:isolate;width:100px;height:100px;overflow:hidden;border:1px solid #d5bc8e;border-radius:20px 20px 20px 5px;background:#fae3aa;box-shadow:0 3px 0 #e7d3a9;transform:rotate(3deg)}
+.reaction:nth-child(even){transform:rotate(3deg)}
+.reaction img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
+.reaction .fallback{font-size:44px}
+.reaction img.failed{display:none}
+#letter .reaction-heading{grid-template-columns:minmax(0,1fr) 110px}
+#letter .reaction{width:110px;height:110px}
+#gift .reaction-heading{margin-bottom:10px}
+.error-text:not(:empty){border-radius:11px;background:#fae3df;border:1px solid #e8beb9;padding:12px}
+#submit-fallback{margin:0 0 10px;width:100%}
+#submit-fallback[hidden]{display:none}
+#submit-btn[aria-busy="true"]{opacity:.68}
+#booking .small-note{text-align:center;margin-top:14px}
+@media(max-width:350px){.reaction-heading,#letter .reaction-heading{grid-template-columns:minmax(0,1fr) 78px}.reaction,#letter .reaction{width:78px;height:78px}}
+@media(prefers-reduced-motion:reduce){.reaction img{display:none}}
+
 </style>
 </head>
 <body>
@@ -98,7 +118,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 </section>
 <section class="screen" id="letter" aria-label="A little note">
   <div class="page-header"><span class="section-label">A little note for you</span><div class="progress" aria-hidden="true"><i class="done"></i><i></i><i></i><i></i></div></div>
-  <h1 class="heading" tabindex="-1">Before 2026 ends…</h1>
+  <div class="reaction-heading"><h1 class="heading" tabindex="-1">Before 2026 ends…</h1><div class="reaction"><span class="fallback" aria-hidden="true">🥳</span><img src="https://i.giphy.com/media/artj92V8o75VPL7AeQ/giphy.gif" alt="A very excited celebration cat" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('failed')"></div></div>
   <p class="lead">I just wanted to tell you a few things.</p>
   <div class="letter">
     <p class="dear">Dear Alex,</p>
@@ -124,8 +144,8 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 </section>
 <section class="screen gift" id="gift" aria-label="Choose your gift">
   <div class="page-header"><span class="section-label">The birthday menu</span><div class="progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i></i></div></div>
-  <h1 class="heading" tabindex="-1">Pick your birthday gift!</h1>
-  <p class="lead">Three very official birthday packages. Choose wisely. (All with a little squirrel's love.)</p>
+  <div class="reaction-heading"><h1 class="heading" tabindex="-1">Pick your birthday gift!</h1><div class="reaction"><span class="fallback" aria-hidden="true">😼</span><img src="https://i.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="A serious cat waiting intensely for your decision" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('failed')"></div></div>
+  <p class="lead">Three very official birthday packages. Choose wisely. The squirrel is watching. 👀</p>
   <div class="choices" id="gifts" role="group" aria-label="Birthday gift">
     <button class="choice" type="button" data-gift="ikea" aria-pressed="false"><span class="emoji" aria-hidden="true">🛋️</span><span><span class="name">1. A day date at IKEA</span><span class="note">Meatballs, silly games, imaginary furniture shopping &amp; lots of hugs.</span></span><span class="circle" aria-hidden="true"></span></button>
     <button class="choice" type="button" data-gift="trip" aria-pressed="false"><span class="emoji" aria-hidden="true">✈️</span><span><span class="name">2. Travel somewhere</span><span class="note">I know I'm broke, but I can cover the flights and hotel! Fun games, little adventures &amp; lots of hugs included.</span></span><span class="circle" aria-hidden="true"></span></button>
@@ -136,26 +156,27 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 </section>
 <section class="screen" id="booking" aria-label="Choose a date and time">
   <div class="page-header"><span class="section-label">Make a plan</span><div class="progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div></div>
-  <h1 class="heading" tabindex="-1">When are we going?</h1>
+  <div class="reaction-heading"><h1 class="heading" tabindex="-1">When are we going?</h1><div class="reaction"><span class="fallback" aria-hidden="true">🧐</span><img src="https://i.giphy.com/media/LmN8OYiY4m0X85K0Zz/giphy.gif" alt="A cat taking its scheduling duties very seriously" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('failed')"></div></div>
   <p class="lead">Choose a date and time that works for you.</p>
-  <form id="booking-form">
+  <form id="booking-form" action="https://formspree.io/f/xoewbddy" method="POST">
     <div class="booking-form">
       <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
       <div><label for="time">Time (your local time)</label><input id="time" name="time" type="time" required></div>
     </div>
-    <p id="booking-error" class="error-text" aria-live="polite"></p>
-    <div class="nav"><button class="plain" data-next="gift" type="button">← Back</button><button class="primary" type="submit">Submit&nbsp; ♡</button></div>
+    <p id="booking-error" class="error-text" aria-live="polite"></p><button class="secondary" id="submit-fallback" type="button" hidden>Copy my plan instead</button>
+    <div class="nav"><button class="plain" data-next="gift" type="button">← Back</button><button class="primary" id="submit-btn" type="submit">Submit&nbsp; ♡</button></div>
+    <p class="small-note">Submit sends your gift choice, preferred date and time to your little squirrel by email.</p>
   </form>
 </section>
 <section class="screen finish" id="finish" aria-label="Your birthday plan">
   <div class="squirrels single" id="finish-squirrel" aria-hidden="true"></div>
   <div class="mini">It's a date!</div>
-  <h1 class="heading final-title" tabindex="-1">Your plan is ready, Alex! ♡</h1>
-  <p class="lead">The little squirrel is very excited. Happy birthday and happy 2027!</p>
+  <h1 class="heading final-title" tabindex="-1">Your plan is on its way, Alex! ♡</h1>
+  <p class="lead">Your birthday request has been submitted. The little squirrel is very excited!</p>
   <div class="receipt" id="receipt"></div>
-  <button class="primary" id="share" type="button">Send my plan 💌</button>
+  <button class="primary" id="share" type="button">Share a copy 💌</button>
   <button class="secondary" id="copy" type="button">Copy my plan</button>
-  <p class="small-note">Send or copy your plan to share it with your birthday-planning squirrel.</p>
+  <p class="small-note">Your choices have been submitted. You can also keep or share a copy.</p>
   <div class="toast" id="toast" aria-live="polite"></div>
   <button class="plain" data-next="booking" type="button">← Edit date &amp; time</button>
   <button class="plain" id="restart" type="button">Start over</button>
@@ -167,9 +188,10 @@ const $=id=>document.getElementById(id);
 const squirrel=(i=0)=>{const a=document.createElement('span');a.className='squirrel';a.style.setProperty('--delay',(-i*.37)+'s');a.innerHTML='<i class="tail"></i><i class="foot l"></i><i class="foot r"></i><i class="belly"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i><i class="ear l"></i><i class="ear r"></i><i class="head"><i class="cheek"></i><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="nose"></i><i class="smile"></i></i><i class="hat"></i>';return a;};
 ['hero-squirrel','game-squirrel','finish-squirrel'].forEach((id,i)=>{const row=document.createElement('div');row.className='sqrow';row.append(squirrel(i));$(id).append(row)});
 const screens=['intro','letter','game','gift','booking','finish'];
-let current='intro',selectedGift='',collected=0,hiddenAcorns=[],gameCells=[],plan=null;
+let current='intro',selectedGift='',collected=0,hiddenAcorns=[],gameCells=[],plan=null,submitting=false;
+const FORMSPREE_ENDPOINT='https://formspree.io/f/xoewbddy';
 function show(id){
- if(!screens.includes(id))return;
+ if(!screens.includes(id)||submitting)return;
  if(id==='gift'&&collected!==3)return;
  if(id==='booking'&&!getGift())return;
  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===id));current=id;
@@ -213,13 +235,46 @@ function setMinDate(){const today=new Date(),earliest='2027-01-01';$('date').min
 setMinDate();
 function formatDate(str){const [y,m,d]=str.split('-').map(Number);return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d))}
 function formatTime(str){const [h,m]=str.split(':').map(Number);return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(2000,0,1,h,m))}
-function receipt(){const target=$('receipt');target.replaceChildren();let h=document.createElement('h2');h.className='receipt-head';h.textContent='Alex’s birthday plan';target.append(h);const dl=document.createElement('dl');for(const [k,v] of [['Gift',plan.gift],['Date',formatDate(plan.date)],['Time',formatTime(plan.time)]]){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;div.append(dt,dd);dl.append(div)}target.append(dl);const f=document.createElement('footer');f.textContent='Games & hugs included, of course. ♡';target.append(f)}
-$('booking-form').addEventListener('submit',e=>{e.preventDefault();const gift=getGift(),date=$('date').value,time=$('time').value;if(!gift||!date||!time||date<$('date').min){$('booking-error').textContent='Please choose a gift, a valid date, and a time.';return}$('booking-error').textContent='';plan={gift,date,time};receipt();$('toast').textContent='';show('finish');confetti(55)});
+function receipt(){const target=$('receipt');target.replaceChildren();let h=document.createElement('h2');h.className='receipt-head';h.textContent='Alex’s birthday plan';target.append(h);const dl=document.createElement('dl');for(const [k,v] of [['Gift',plan.gift],['Date',formatDate(plan.date)],['Time',formatTime(plan.time)+' ('+plan.timezone+')']]){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;div.append(dt,dd);dl.append(div)}target.append(dl);const f=document.createElement('footer');f.textContent='Games & hugs included, of course. ♡';target.append(f)}
+
+function bookingPlan(){
+ const gift=getGift(),date=$('date').value,time=$('time').value;
+ if(!gift||!date||!time||date<$('date').min)return null;
+ let timezone='Local time';try{timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||timezone}catch{}
+ return {gift,date,time,timezone};
+}
+function setSubmitting(b){
+ submitting=b;const el=$('submit-btn');el.disabled=b;el.setAttribute('aria-busy',String(b));el.textContent=b?'Sending your plan… 🐿️':'Submit ♡';
+}
+$('booking-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(submitting)return;
+ const nextPlan=bookingPlan();
+ if(!nextPlan){$('booking-error').textContent='Please choose a gift, a valid date, and a time.';return}
+ plan=nextPlan;$('booking-error').textContent='';$('submit-fallback').hidden=true;setSubmitting(true);
+ const payload=new FormData();
+ payload.append('subject',"Alex's Birthday Plan 🎁");
+ payload.append('name','Alex');
+ payload.append('gift',plan.gift);
+ payload.append('date',formatDate(plan.date));
+ payload.append('time',formatTime(plan.time));
+ payload.append('timezone',plan.timezone);
+ payload.append('source','Birthday surprise website');
+ let success=false;
+ try{
+  const response=await fetch(FORMSPREE_ENDPOINT,{method:'POST',body:payload,headers:{'Accept':'application/json'}});
+  success=response.ok;
+ }catch(error){console.warn('Birthday form submission could not be completed.')}
+ finally{setSubmitting(false)}
+ if(success){receipt();$('toast').textContent='';show('finish');confetti(55)}
+ else{$('booking-error').textContent='Oops! Your plan could not be sent. Please try again or copy it instead.';$('submit-fallback').hidden=false}
+});
+$('submit-fallback').onclick=()=>copy(true);
+
 function confetti(count){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('confetti');c.replaceChildren();for(let i=0;i<count;i++){const p=document.createElement('i');p.style.cssText='--left:'+Math.random()*100+'%;--dur:'+(2+Math.random()*2.2)+'s;--wait:'+Math.random()*.55+'s;--drift:'+((Math.random()-.5)*140)+'px;--color:'+['#a64d46','#4b6b50','#dda551','#e9a1a1','#b47840'][i%5];c.append(p)}setTimeout(()=>c.replaceChildren(),5000)}
-function summary(){if(!plan)return '';return '🐿️ Alex’s birthday plan ♡\n🎁 Gift: '+plan.gift+'\n📅 Date: '+formatDate(plan.date)+'\n🕒 Time: '+formatTime(plan.time)+' (my local time)\nGames & lots of hugs!';}
-async function copy(){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(summary())}else{const t=document.createElement('textarea');t.value=summary();t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy failed')}$('toast').textContent='Copied! Send it to your little squirrel.';}catch{$('toast').textContent='Could not copy. You can take a screenshot of your plan.'}}
-$('copy').onclick=copy;$('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Alex’s birthday plan',text:summary()});$('toast').textContent='Sharing complete!';}catch(e){if(e.name!=='AbortError')copy()}}else copy()};
-$('restart').onclick=()=>{selectedGift='';$('custom-gift').value='';syncGift();$('booking-form').reset();setMinDate();$('booking-error').textContent='';$('toast').textContent='';plan=null;resetGame();show('intro')};
+function summary(){if(!plan)return '';return '🐿️ Alex’s birthday plan ♡\n🎁 Gift: '+plan.gift+'\n📅 Date: '+formatDate(plan.date)+'\n🕒 Time: '+formatTime(plan.time)+' ('+plan.timezone+')\nGames & lots of hugs!';}
+async function copy(fromBooking=false){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(summary())}else{const t=document.createElement('textarea');t.value=summary();t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy failed')}if(fromBooking)$('booking-error').textContent='Copied! You can send your plan in a message.';else $('toast').textContent='Copied! Send it to your little squirrel.';}catch{if(fromBooking)$('booking-error').textContent='Could not copy. Please try submitting again.';else $('toast').textContent='Could not copy. You can take a screenshot of your plan.'}}
+$('copy').onclick=()=>copy(false);$('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Alex’s birthday plan',text:summary()});$('toast').textContent='Sharing complete!';}catch(e){if(e.name!=='AbortError')copy()}}else copy()};
+$('restart').onclick=()=>{selectedGift='';$('custom-gift').value='';syncGift();$('booking-form').reset();setMinDate();$('booking-error').textContent='';$('submit-fallback').hidden=true;$('toast').textContent='';plan=null;resetGame();show('intro')};
 </script>
 </body>
 </html>
