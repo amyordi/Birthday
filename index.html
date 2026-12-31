@@ -59,15 +59,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 .play-card{border:1px solid var(--line);border-radius:24px;padding:16px 14px 18px;background:#fffaf0;box-shadow:0 4px 0 #e7d3a9;margin-bottom:24px}
 .game-top{display:flex;align-items:center;justify-content:space-between;padding:0 2px 8px;gap:10px}
 .game-squirrel{--size:82px;height:91px;margin:0;display:block;width:82px}
-.acorns{display:flex;align-items:center;gap:5px;font:700 17px system-ui}.acorns span{display:grid;place-items:center;background:#f5e8ca;border-radius:50%;width:35px;height:35px;font-size:18px;filter:grayscale(1);opacity:.35}.acorns span.found{filter:none;opacity:1;background:#fae3aa;animation:pop .25s ease both}
 @keyframes pop{0%{scale:.5}75%{scale:1.2}100%{scale:1}}
-.game-hint{min-height:46px;font-size:15px;text-align:center;color:var(--muted);margin:8px 0 12px;line-height:1.3}
-.forest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.leaf{border:1px solid #d3cead;border-radius:17px;background:#e8eedc;width:100%;aspect-ratio:1.05;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:clamp(28px,8vw,42px);box-shadow:0 3px 0 #cbd6b6;transition:background .22s,transform .15s;color:var(--ink)}
-.leaf small{font:650 10px system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.leaf.found{background:#ffedc2;border-color:#e4cc97;box-shadow:0 3px 0 #e6d1a2;animation:pop .3s ease both}
-.leaf.empty{background:#f8eed8;border-color:#e1d3b6;box-shadow:0 2px 0 #e0d1b3}
-.leaf:disabled{cursor:default}
 .booking-form{display:grid;gap:16px;box-shadow:0 4px 0 #e6d4af;background:#fffaf0;border:1px solid var(--line);padding:21px;border-radius:22px;margin-bottom:25px}
 .booking-form label{display:block;font:650 13px system-ui;color:var(--muted);margin:0 0 8px}
 .booking-form input{display:block;width:100%;min-width:0;max-width:100%;height:53px;padding:12px;color:var(--ink);font:500 16px system-ui,sans-serif;background:#fffdf6;border:1px solid var(--line);border-radius:12px}
@@ -86,24 +78,57 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
-/* The squirrel's highly professional reaction-meme department. */
-.reaction-heading{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:12px;margin:2px 0 12px}
-.reaction-heading .heading{margin:0;font-size:clamp(31px,7.8vw,42px)}
-.reaction{position:relative;display:grid;place-items:center;isolation:isolate;width:100px;height:100px;overflow:hidden;border:1px solid #d5bc8e;border-radius:20px 20px 20px 5px;background:#fae3aa;box-shadow:0 3px 0 #e7d3a9;transform:rotate(3deg)}
-.reaction:nth-child(even){transform:rotate(3deg)}
-.reaction img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
-.reaction .fallback{font-size:44px}
-.reaction img.failed{display:none}
-#letter .reaction-heading{grid-template-columns:minmax(0,1fr) 110px}
-#letter .reaction{width:110px;height:110px}
-#gift .reaction-heading{margin-bottom:10px}
 .error-text:not(:empty){border-radius:11px;background:#fae3df;border:1px solid #e8beb9;padding:12px}
 #submit-fallback{margin:0 0 10px;width:100%}
 #submit-fallback[hidden]{display:none}
 #submit-btn[aria-busy="true"]{opacity:.68}
 #booking .small-note{text-align:center;margin-top:14px}
-@media(max-width:350px){.reaction-heading,#letter .reaction-heading{grid-template-columns:minmax(0,1fr) 78px}.reaction,#letter .reaction{width:78px;height:78px}}
-@media(prefers-reduced-motion:reduce){.reaction img{display:none}}
+
+
+/* A little chestnut squirrel: soft, rounded, hand-drawn shapes. */
+.opening .solo{--size:clamp(170px,50vw,226px);margin-bottom:20px}
+.squirrel{--fur:#d79a66;--dark:#815039;--light:#ffedce;--cloth:#e8bc83;filter:drop-shadow(0 3px 1px #684a3021);animation:squirrel-hop 3.6s var(--delay) infinite ease-in-out}
+@keyframes squirrel-hop{0%,52%,100%{transform:translateY(0) rotate(-2deg)}14%{transform:translateY(-5%) rotate(5deg)}26%{transform:translateY(0) rotate(2deg)}37%{transform:translateY(-3%) rotate(-5deg)}68%{transform:translateY(0) rotate(3deg)}}
+.squirrel .tail{width:53%;height:72%;left:0;top:24%;background:#c78654;transform:rotate(-25deg);border-radius:63% 55% 48% 47%;border:2px solid var(--dark)}
+.squirrel .tail::before{inset:10% 12% 13% 14%;border:2px solid #ae6d48;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(12deg)}
+.squirrel .tail::after{background:#e2a979;opacity:.85;width:66%;height:68%;left:8%;top:6%}
+.squirrel .body{left:36%;top:52%;width:43%;height:40%;background:var(--fur);border:2px solid var(--dark);border-radius:50% 50% 43% 46%;z-index:2}
+.squirrel .body::after{left:19%;top:21%;bottom:auto;width:62%;height:70%;border:none;background:var(--light);border-radius:50%}
+.squirrel .belly{display:none}
+.squirrel .foot{background:#c98856;top:85%;height:13%;width:24%;border:1.6px solid var(--dark);z-index:2}
+.squirrel .foot.l{left:31%}.squirrel .foot.r{left:62%}
+.squirrel .arm{top:68%;height:17%;width:18%;background:var(--fur);border:1.6px solid var(--dark);border-radius:60%;animation:wave 1.8s ease-in-out infinite alternate}
+.squirrel .arm.l{left:32%;transform:rotate(-35deg)}.squirrel .arm.r{left:70%;transform:rotate(35deg)}
+.squirrel .arm::after{display:none}
+.squirrel .ear{top:17%;width:25%;height:28%;border:2px solid var(--dark);border-radius:65% 58% 49% 49%}
+.squirrel .ear.l{left:22%;transform:rotate(-22deg)}.squirrel .ear.r{left:68%;transform:rotate(22deg)}
+.squirrel .ear::after{inset:17% 23% 19%;background:#eab0a0}
+.squirrel .head{top:26%;left:21%;width:72%;height:42%;border:2px solid var(--dark);background:var(--fur);border-radius:49% 47% 47% 49%}
+.squirrel .cheek{left:9%;bottom:3%;width:82%;height:53%;background:var(--light);border-radius:51% 49% 46% 46%}
+.squirrel .eye{width:12%;height:22%;top:34%;background:#422c25;animation:blink 4.7s var(--delay) infinite}
+.squirrel .eye.l{left:25%}.squirrel .eye.r{right:25%}
+.squirrel .eye::after{content:"";position:absolute;top:9%;left:17%;width:37%;height:36%;background:#fffaf0;border-radius:50%}
+.squirrel .blush{width:17%;height:12%;top:58%;background:#eea59a;opacity:.88}
+.squirrel .blush.l{left:12%}.squirrel .blush.r{right:12%}
+.squirrel .nose{top:56%;left:44%;width:12%;height:10%;background:#6b4032;transform:rotate(2deg)}
+.squirrel .smile{top:66%;left:38%;width:24%;height:15%;border-bottom:1.6px solid #83513c;border-radius:0 0 60% 60%}
+.squirrel .tooth{position:absolute;top:80%;left:47%;width:6%;height:7%;background:#fffdf1;border:1px solid #a17351;border-radius:0 0 40% 40%}
+.squirrel .hat{left:39%;top:0;width:38%;height:31%;transform:rotate(-9deg);background:repeating-linear-gradient(130deg,#b96660 0 16%,#f4d493 17% 35%);clip-path:polygon(47% 0,100% 100%,0 100%)}
+.squirrel .hat::before{background:#f4e0aa;border:0;width:100%;left:0;height:10%}
+.squirrel .pompom{position:absolute;z-index:7;left:54%;top:0;width:10%;height:9%;background:#f4d493;border:1.5px solid var(--dark);border-radius:50%}
+.quiz-counter{font:650 12px system-ui;color:var(--muted);background:#f4e5c4;border-radius:999px;padding:8px 13px}
+.quiz-question{font-size:clamp(23px,6vw,29px);font-weight:normal;line-height:1.18;margin:5px 0 17px}
+.quiz-options{display:grid;gap:8px}
+.quiz-option{width:100%;text-align:left;padding:13px 15px;min-height:48px;color:var(--ink);background:#fffdf6;border:1px solid var(--line);border-radius:12px;font:550 15px/1.35 system-ui}
+.quiz-option:hover:not(:disabled){background:#f9edcf}.quiz-option:disabled{cursor:default}
+.quiz-option.correct{background:#e2ecd9;border-color:#789975;color:#36543c;box-shadow:inset 4px 0 #789975}
+.quiz-option.wrong{background:#f8e0db;border-color:#d79b8f;color:#913f3b;box-shadow:inset 4px 0 #d79b8f}
+.quiz-feedback{background:#f8e8ce;border-radius:13px;padding:14px;margin-top:14px;font:14px/1.5 system-ui;color:var(--ink)}
+.quiz-feedback.right{background:#e5efdc}.quiz-feedback[hidden]{display:none}
+.quiz-feedback strong{font-size:15px}.quiz-feedback p{margin:4px 0 6px}.quiz-feedback a{font-size:11px;color:var(--muted)}
+.quiz-feedback .quiz-score{margin:10px 0 0;border-top:1px dashed #c9b797;padding-top:10px;font-weight:650}
+@media(max-height:700px){.opening .solo{--size:clamp(145px,44vw,174px)}}
+@media(prefers-reduced-motion:reduce){.squirrel,.squirrel *{animation:none!important}}
 
 </style>
 </head>
@@ -118,33 +143,33 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 </section>
 <section class="screen" id="letter" aria-label="A little note">
   <div class="page-header"><span class="section-label">A little note for you</span><div class="progress" aria-hidden="true"><i class="done"></i><i></i><i></i><i></i></div></div>
-  <div class="reaction-heading"><h1 class="heading" tabindex="-1">Before 2026 ends…</h1><div class="reaction"><span class="fallback" aria-hidden="true">🥳</span><img src="https://i.giphy.com/media/artj92V8o75VPL7AeQ/giphy.gif" alt="A very excited celebration cat" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('failed')"></div></div>
+  <h1 class="heading" tabindex="-1">Before 2026 ends…</h1>
   <p class="lead">I just wanted to tell you a few things.</p>
   <div class="letter">
     <p class="dear">Dear Alex,</p>
     <p>Thank you for the past two months of talking, for making time to see me, and for the little cake you got me for my belated birthday.</p>
     <p>Thank you for listening to me, for sharing your thoughts with me, for believing in me, and for being so understanding. And thank you for spending time with me.</p>
     <p>I hope the new year is a little kinder to you, with more joy, more good days, and more reasons to smile.</p>
-    <p>I hope we get to keep getting to know each other in the year ahead, one day at a time.</p>
     <p class="signature">Happy New Year &amp; Happy Birthday! ♡</p>
   </div>
   <button class="primary" data-next="game" type="button">One more little surprise&nbsp; →</button>
   <button class="plain" data-next="intro" type="button">← Back</button>
 </section>
-<section class="screen" id="game" aria-label="Acorn hunt">
-  <div class="page-header"><span class="section-label">A tiny birthday game</span><div class="progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i></i><i></i></div></div>
-  <h1 class="heading" tabindex="-1">The great acorn hunt!</h1>
-  <p class="lead">Help the little squirrel find 3 hidden acorns. Tap the leaves to see what's hiding underneath!</p>
+<section class="screen" id="game" aria-label="Poop and fart trivia">
+  <div class="page-header"><span class="section-label">Extremely important research</span><div class="progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i></i><i></i></div></div>
+  <h1 class="heading" tabindex="-1">The shit &amp; fart quiz 💨</h1>
+  <p class="lead">Three very serious questions. Zero dignity required.</p>
   <div class="play-card">
-    <div class="game-top"><div class="squirrels game-squirrel" id="game-squirrel" aria-hidden="true"></div><div class="acorns" id="acorn-count" aria-label="0 of 3 acorns found"><span>🌰</span><span>🌰</span><span>🌰</span></div></div>
-    <p class="game-hint" id="game-hint" aria-live="polite">Ready, set, hunt!</p>
-    <div class="forest" id="forest" aria-label="Hidden acorns"></div>
+    <div class="game-top"><div class="squirrels game-squirrel" id="game-squirrel" aria-hidden="true"></div><div class="quiz-counter" id="quiz-counter"></div></div>
+    <h2 class="quiz-question" id="quiz-question"></h2>
+    <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+    <div id="quiz-feedback" class="quiz-feedback" aria-live="polite" hidden></div>
   </div>
-  <div class="nav"><button class="plain" data-next="letter" type="button">← Back</button><button class="primary" id="game-next" data-next="gift" type="button" disabled>Unlock your gift&nbsp; ♡</button></div>
+  <div class="nav"><button class="plain" data-next="letter" type="button">← Back</button><button class="primary" id="game-next" type="button" disabled>Next question →</button></div>
 </section>
 <section class="screen gift" id="gift" aria-label="Choose your gift">
   <div class="page-header"><span class="section-label">The birthday menu</span><div class="progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i></i></div></div>
-  <div class="reaction-heading"><h1 class="heading" tabindex="-1">Pick your birthday gift!</h1><div class="reaction"><span class="fallback" aria-hidden="true">😼</span><img src="https://i.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="A serious cat waiting intensely for your decision" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('failed')"></div></div>
+  <h1 class="heading" tabindex="-1">Pick your birthday gift!</h1>
   <p class="lead">Three very official birthday packages. Choose wisely. The squirrel is watching. 👀</p>
   <div class="choices" id="gifts" role="group" aria-label="Birthday gift">
     <button class="choice" type="button" data-gift="ikea" aria-pressed="false"><span class="emoji" aria-hidden="true">🛋️</span><span><span class="name">1. A day date at IKEA</span><span class="note">Meatballs, silly games, imaginary furniture shopping &amp; lots of hugs.</span></span><span class="circle" aria-hidden="true"></span></button>
@@ -156,7 +181,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 </section>
 <section class="screen" id="booking" aria-label="Choose a date and time">
   <div class="page-header"><span class="section-label">Make a plan</span><div class="progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div></div>
-  <div class="reaction-heading"><h1 class="heading" tabindex="-1">When are we going?</h1><div class="reaction"><span class="fallback" aria-hidden="true">🧐</span><img src="https://i.giphy.com/media/LmN8OYiY4m0X85K0Zz/giphy.gif" alt="A cat taking its scheduling duties very seriously" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('failed')"></div></div>
+  <h1 class="heading" tabindex="-1">When are we going?</h1>
   <p class="lead">Choose a date and time that works for you.</p>
   <form id="booking-form" action="https://formspree.io/f/xoewbddy" method="POST">
     <div class="booking-form">
@@ -185,42 +210,48 @@ body{background:radial-gradient(ellipse at 50% 24%,#fffaf0 0%,#fbf0d7 55%,#f2dfb
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <script>
 const $=id=>document.getElementById(id);
-const squirrel=(i=0)=>{const a=document.createElement('span');a.className='squirrel';a.style.setProperty('--delay',(-i*.37)+'s');a.innerHTML='<i class="tail"></i><i class="foot l"></i><i class="foot r"></i><i class="belly"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i><i class="ear l"></i><i class="ear r"></i><i class="head"><i class="cheek"></i><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="nose"></i><i class="smile"></i></i><i class="hat"></i>';return a;};
+const squirrel=(i=0)=>{const a=document.createElement('span');a.className='squirrel';a.style.setProperty('--delay',(-i*.37)+'s');a.innerHTML='<i class="tail"></i><i class="foot l"></i><i class="foot r"></i><i class="belly"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i><i class="ear l"></i><i class="ear r"></i><i class="head"><i class="cheek"></i><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="nose"></i><i class="smile"></i><i class="tooth"></i></i><i class="hat"></i><i class="pompom"></i>';return a;};
 ['hero-squirrel','game-squirrel','finish-squirrel'].forEach((id,i)=>{const row=document.createElement('div');row.className='sqrow';row.append(squirrel(i));$(id).append(row)});
 const screens=['intro','letter','game','gift','booking','finish'];
-let current='intro',selectedGift='',collected=0,hiddenAcorns=[],gameCells=[],plan=null,submitting=false;
+let current='intro',selectedGift='',quizIndex=0,quizScore=0,quizAnswered=false,quizComplete=false,plan=null,submitting=false;
 const FORMSPREE_ENDPOINT='https://formspree.io/f/xoewbddy';
 function show(id){
  if(!screens.includes(id)||submitting)return;
- if(id==='gift'&&collected!==3)return;
+ if(id==='gift'&&!quizComplete)return;
  if(id==='booking'&&!getGift())return;
  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===id));current=id;
  window.scrollTo(0,0);const h=$(id).querySelector('h1[tabindex]');if(h)h.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(b&&!b.disabled)show(b.dataset.next)});
-const misses=[['🍄','A tiny mushroom! Not an acorn.'],['🍁','A leaf! Somewhere else, perhaps?'],['✨','A little spark of good luck.'],['🐾','A squirrel footprint! Keep looking.'],['🍂','Just some cozy autumn leaves.'],['🌿','A sprig of greenery!']];
-function resetGame(){
- collected=0;hiddenAcorns=[...Array(9).keys()].sort(()=>Math.random()-.5).slice(0,3);gameCells=[];
- const grid=$('forest');grid.replaceChildren();
- for(let i=0;i<9;i++){
-  const b=document.createElement('button');b.type='button';b.className='leaf';b.setAttribute('aria-label','Look under leaf '+(i+1));b.innerHTML='<span aria-hidden="true">🍃</span><small>peek</small>';
-  b.addEventListener('click',()=>revealAcorn(b,i));grid.append(b);gameCells.push(b);
- }
- $('game-hint').textContent='Ready, set, hunt!';$('game-next').disabled=true;updateAcorns();
+const quiz=[
+ {q:"Which animal is famous for pooping cubes?",options:["A kangaroo","A wombat","A panda"],answer:1,fact:"Wombats make cube-shaped poop. Their intestines are genuinely that talented.",source:"https://www.hu.gatech.edu/Lee/cubed-poops/"},
+ {q:"What makes a fart particularly stinky?",options:["Oxygen","Nitrogen","Sulfur-containing gases"],answer:2,fact:"Tiny amounts of sulfur-containing gases can give farts that delightful rotten-egg aroma. Nature's perfume.",source:"https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes"},
+ {q:"Which animal usually takes a dump only about once a week?",options:["A sloth","A squirrel","A penguin"],answer:0,fact:"Sloths usually descend their trees about once a week to poop. An appointment worth putting in the calendar.",source:"https://nationalzoo.si.edu/animals/two-toed-sloth"}
+];
+function resetGame(){quizIndex=0;quizScore=0;quizAnswered=false;quizComplete=false;renderQuiz()}
+function renderQuiz(){
+ const q=quiz[quizIndex],counter=$('quiz-counter'),options=$('quiz-options'),feedback=$('quiz-feedback'),next=$('game-next');
+ counter.textContent='Question '+(quizIndex+1)+' / '+quiz.length; $('quiz-question').textContent=q.q;
+ options.replaceChildren();feedback.replaceChildren();feedback.hidden=true;next.disabled=true;next.textContent=quizIndex===quiz.length-1?'Unlock your gift ♡':'Next question →';
+ q.options.forEach((option,index)=>{
+  const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=option;b.onclick=()=>answerQuiz(index);options.append(b);
+ });
 }
-function updateAcorns(){const count=$('acorn-count');[...count.children].forEach((el,i)=>el.classList.toggle('found',i<collected));count.setAttribute('aria-label',collected+' of 3 acorns found')}
-function revealAcorn(button,i){
- if(button.disabled||collected>=3)return;
- button.disabled=true;
- if(hiddenAcorns.includes(i)){
-  collected++;button.classList.add('found');button.innerHTML='<span aria-hidden="true">🌰</span><small>Acorn!</small>';button.setAttribute('aria-label','Acorn found');
-  updateAcorns();$('game-hint').textContent=collected===3?'You did it! Three acorns, one very happy squirrel. ♡':['','One down, two to go!','So close! Just one more!'][collected];
-  if(collected===3){$('game-next').disabled=false;confetti(22)}
- }else{
-  const m=misses[(i-hiddenAcorns.filter(n=>n<i).length+misses.length)%misses.length];
-  button.classList.add('empty');button.innerHTML='<span aria-hidden="true">'+m[0]+'</span><small>Oops!</small>';button.setAttribute('aria-label',m[1]);$('game-hint').textContent=m[1];
- }
+function answerQuiz(index){
+ if(quizAnswered)return;
+ quizAnswered=true;
+ const q=quiz[quizIndex],correct=index===q.answer;
+ if(correct)quizScore++;
+ [...$('quiz-options').children].forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('correct');else if(i===index)b.classList.add('wrong')});
+ const f=$('quiz-feedback');f.hidden=false;f.classList.toggle('right',correct);
+ const title=document.createElement('strong');title.textContent=correct?'Correct! 🏆':'Not quite! The answer is '+q.options[q.answer]+'.';
+ const p=document.createElement('p');p.textContent=q.fact;
+ const link=document.createElement('a');link.textContent='Actual science, promise ↗';link.href=q.source;link.target='_blank';link.rel='noopener noreferrer';
+ f.replaceChildren(title,p,link);
+ if(quizIndex===quiz.length-1){const score=document.createElement('p');score.className='quiz-score';score.textContent='Final score: '+quizScore+'/'+quiz.length+'. Birthday privileges remain intact.';f.append(score);quizComplete=true;confetti(22)}
+ $('game-next').disabled=false;
 }
+$('game-next').onclick=()=>{if(!quizAnswered)return;if(quizIndex===quiz.length-1){show('gift');return}quizIndex++;quizAnswered=false;renderQuiz();$('quiz-question').focus?.()};
 resetGame();
 const giftTitles={ikea:'A day date at IKEA',trip:'Travel somewhere'};
 function getGift(){return selectedGift==='custom'?$('custom-gift').value.trim():giftTitles[selectedGift]||'';}
